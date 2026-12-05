@@ -32,4 +32,4 @@ The root `render.yaml` defines the API service. Add backend secrets in the Rende
 
 ## Before production
 
-Apply and verify all migrations, test RLS with two distinct Supabase users, configure OAuth redirect origins, review provider scopes and consent-screen verification requirements, and run `npm run build`, `npm test`, and `npm run check:bundle`. Keep Supabase service-role, Google client-secret, Gemini, and encryption keys only in server-side secret storage. This repository does not deploy to external accounts automatically.
+Run `npm run preflight:deployment` to check required configuration and migration files without printing secret values. This local check cannot confirm remote SQL application. Apply and verify all migrations, test RLS with two distinct Supabase users, configure OAuth redirect origins, review provider scopes and consent-screen verification requirements, and run `npm run build`, `npm test`, and `npm run check:bundle`. Keep Supabase service-role, Google client-secret, Gemini, and encryption keys only in server-side secret storage. This repository does not deploy to external accounts automatically.
