@@ -22,7 +22,7 @@ const checks = [
   ['VITE_API_BASE_URL', Boolean(process.env.VITE_API_BASE_URL && /^https:\/\//i.test(process.env.VITE_API_BASE_URL))],
 ];
 const invalid = checks.filter(([key, valid]) => process.env[key] && !valid).map(([key]) => key);
-const migrations = ['001_initial_schema.sql', '002_rls_and_storage.sql', '003_background_jobs.sql', '004_timeline_analytics.sql'];
+const migrations = ['001_initial_schema.sql', '002_rls_and_storage.sql', '003_background_jobs.sql', '004_timeline_analytics.sql', '005_public_role_grants.sql'];
 const missingMigrations = [];
 for (const migration of migrations) {
   try { await access(path.join('backend', 'supabase', 'migrations', migration)); }
@@ -35,6 +35,6 @@ if (missingMigrations.length) console.error(`Missing migration files: ${missingM
 if (!missing.length && !invalid.length && !missingMigrations.length) {
   console.log('Required production configuration and migration files are present.');
 }
-console.log('Confirm migrations 001–004 have been applied to the target Supabase project; this local check cannot inspect remote migration state.');
+console.log('Confirm migrations 001–005 have been applied to the target Supabase project; this local check cannot inspect remote migration state.');
 console.log('Optional integrations: Google OAuth requires GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, and GOOGLE_REDIRECT_URI; web search can use WEB_SEARCH_API_KEY.');
 if (missing.length || invalid.length || missingMigrations.length) process.exitCode = 1;

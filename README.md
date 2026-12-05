@@ -9,7 +9,7 @@ Phases 0–12 are implemented or deployment-prepared locally. Production deploym
 ## Run locally
 
 1. Use Node.js 20 or newer and npm. Copy `.env.example` to `.env` and fill in the required Supabase values. Copy the three `VITE_` values into `frontend/.env.local`.
-2. In Supabase SQL Editor, apply `backend/supabase/migrations/001_initial_schema.sql` through `004_timeline_analytics.sql` in numeric order.
+2. In Supabase SQL Editor, apply `backend/supabase/migrations/001_initial_schema.sql` through `005_public_role_grants.sql` in numeric order.
 3. In one terminal run `npm run dev:backend`; in another run `npm run dev:frontend`.
 4. Open `http://localhost:5173`. Backend health is at `http://localhost:5000/api/v1/health`.
 

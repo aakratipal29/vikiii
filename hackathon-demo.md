@@ -2,7 +2,7 @@
 
 ## Setup before presenting
 
-1. Apply migrations `001`–`004` to the demo Supabase project and set server environment variables.
+1. Apply migrations `001`–`005` to the demo Supabase project and set server environment variables.
 2. Start backend and frontend, then confirm `/api/v1/health` returns `status: ok`.
 3. Sign in with a demo account. Use Local Test Mode for Gmail and Calendar if Google OAuth is not configured.
 4. Have a source note ready: `Please return the signed application form by December 15, 2026.`

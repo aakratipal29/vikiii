@@ -46,10 +46,20 @@ describe('Phase 11 security and idempotency checks', () => {
       expect(rls).toContain(`'${table}'`);
     }
     expect(rls).toContain('auth.uid() = user_id');
-    expect(rls).toContain('REVOKE SELECT (encrypted_access_token, encrypted_refresh_token)');
+    expect(rls).toContain('REVOKE SELECT ON TABLE public.connected_accounts FROM anon, authenticated');
   });
 
   it('makes workflow time-savings writes idempotent in the database', () => {
     expect(migration('004_timeline_analytics.sql')).toContain('CREATE UNIQUE INDEX IF NOT EXISTS idx_time_savings_dedupe_key');
+  });
+
+  it('grants PostgREST table privileges while preserving RLS and token-column protection', () => {
+    const grants = migration('005_public_role_grants.sql');
+    expect(grants).toContain('TO authenticated');
+    expect(grants).toContain('TO service_role');
+    expect(grants).toContain('REVOKE SELECT ON TABLE public.connected_accounts FROM anon, authenticated');
+    expect(grants).toContain('GRANT SELECT (');
+    expect(grants).not.toContain('encrypted_access_token, encrypted_refresh_token) ON TABLE public.connected_accounts TO authenticated');
+    expect(grants).toContain('GRANT ALL PRIVILEGES');
   });
 });

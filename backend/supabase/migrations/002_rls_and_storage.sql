@@ -101,9 +101,19 @@ DROP POLICY IF EXISTS "audit_logs_insert_own" ON public.audit_logs;
 CREATE POLICY "audit_logs_insert_own" ON public.audit_logs
   FOR INSERT WITH CHECK (auth.uid() = user_id);
 
+-- Explicit SQL privileges are required in projects where default public-schema grants were removed.
+-- These grants do not bypass RLS; the per-table user_id policies above remain authoritative.
+GRANT USAGE ON SCHEMA public TO authenticated, service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated, service_role;
+
 -- 6. Defense-in-depth: never expose encrypted OAuth token columns to client roles
-REVOKE SELECT (encrypted_access_token, encrypted_refresh_token)
-  ON public.connected_accounts FROM anon, authenticated;
+REVOKE SELECT ON TABLE public.connected_accounts FROM anon, authenticated;
+GRANT SELECT (
+  id, user_id, provider, provider_account_email, status, scopes,
+  last_synced_at, last_error, created_at, updated_at
+) ON TABLE public.connected_accounts TO authenticated;
 
 -- 7. Private Supabase Storage bucket & folder-scoped policies
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

@@ -100,9 +100,9 @@ export function OverviewPage() {
           <div>
             <p className="font-semibold">Supabase Database Tables Pending Initialization</p>
             <p className="mt-1">
-              Run <code>backend/supabase/migrations/001_initial_schema.sql</code> and{' '}
-              <code>002_rls_and_storage.sql</code> in your Supabase SQL Editor to activate live
-              persistence.
+              Apply migrations <code>001</code> through <code>005</code> from{' '}
+              <code>backend/supabase/migrations/</code> in numeric order in Supabase SQL Editor to
+              activate live persistence and database role access.
             </p>
           </div>
         </div>

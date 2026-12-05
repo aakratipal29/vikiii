@@ -8,7 +8,7 @@
 
 Install dependencies with `npm ci`. Copy `.env.example` to `.env` and `frontend/.env.example` to `frontend/.env.local`. Generate a 32-byte encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`; put it only in the backend environment as `TOKEN_ENCRYPTION_KEY`.
 
-Apply SQL migrations `001_initial_schema.sql`, `002_rls_and_storage.sql`, `003_background_jobs.sql`, and `004_timeline_analytics.sql` in numeric order using the Supabase SQL Editor. The service-role key is required by the backend worker and must never be placed in a `VITE_` variable or frontend file.
+Apply SQL migrations `001_initial_schema.sql` through `005_public_role_grants.sql` in numeric order using the Supabase SQL Editor. Migration 005 grants the required PostgREST table privileges while retaining RLS and the encrypted-token column restriction. The service-role key is required by the backend worker and must never be placed in a `VITE_` variable or frontend file.
 
 Run the API with `npm run dev:backend` and the UI with `npm run dev:frontend` in separate terminals. Check `/api/v1/health` and the browser network panel. A missing migration or provider credential is reported by the API logs/health response; it does not prevent the basic UI from loading.
 
