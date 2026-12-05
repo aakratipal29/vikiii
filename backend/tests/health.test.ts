@@ -24,6 +24,16 @@ describe('Backend Foundation — Health, Error Handling & Env Validation', () =>
     expect(res.body.meta.requestId).toBeTruthy();
   });
 
+  it('allows both localhost and 127.0.0.1 development origins, but not arbitrary sites', async () => {
+    const localhost = await request(app).get('/api/v1/health').set('Origin', 'http://localhost:5173');
+    const loopbackIp = await request(app).get('/api/v1/health').set('Origin', 'http://127.0.0.1:5173');
+    const otherSite = await request(app).get('/api/v1/health').set('Origin', 'https://example.com');
+
+    expect(localhost.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+    expect(loopbackIp.headers['access-control-allow-origin']).toBe('http://127.0.0.1:5173');
+    expect(otherSite.headers['access-control-allow-origin']).toBeUndefined();
+  });
+
   it('returns standardized 404 JSON envelope for unknown routes', async () => {
     const res = await request(app).get('/api/v1/does-not-exist');
 

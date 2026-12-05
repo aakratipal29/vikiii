@@ -10,11 +10,25 @@ import apiRouter from './routes/index.js';
 
 export function createApp(): express.Express {
   const app = express();
+  const allowedOrigins = new Set([env.FRONTEND_URL]);
+  if (env.NODE_ENV !== 'production') {
+    const configuredOrigin = new URL(env.FRONTEND_URL);
+    if (['localhost', '127.0.0.1'].includes(configuredOrigin.hostname)) {
+      for (const hostname of ['localhost', '127.0.0.1']) {
+        const loopbackOrigin = new URL(configuredOrigin);
+        loopbackOrigin.hostname = hostname;
+        allowedOrigins.add(loopbackOrigin.origin);
+      }
+    }
+  }
 
   app.use(helmet());
   app.use(
     cors({
-      origin: env.FRONTEND_URL,
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.has(origin)) callback(null, true);
+        else callback(null, false);
+      },
       credentials: true,
     })
   );
