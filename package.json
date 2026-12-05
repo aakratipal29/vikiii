@@ -1,0 +1,27 @@
+{
+  "name": "vikiii",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vikiii — Universal Proactive Multi-Agent AI Task Automation Platform",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build:shared": "npm run build --workspace=shared",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build": "npm run build:shared && npm run build:backend && npm run build:frontend",
+    "test:backend": "npm run test --workspace=backend",
+    "test:frontend": "npm run test --workspace=frontend",
+    "check:bundle": "node scripts/check-frontend-bundle.mjs",
+    "test": "npm run test:backend && npm run test:frontend",
+    "typecheck": "npm run typecheck --workspace=shared && npm run typecheck --workspace=backend && npm run typecheck --workspace=frontend"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
