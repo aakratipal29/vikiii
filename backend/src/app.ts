@@ -11,22 +11,21 @@ import apiRouter from './routes/index.js';
 export function createApp(): express.Express {
   const app = express();
   const allowedOrigins = new Set([env.FRONTEND_URL]);
-  if (env.NODE_ENV !== 'production') {
-    const configuredOrigin = new URL(env.FRONTEND_URL);
-    if (['localhost', '127.0.0.1'].includes(configuredOrigin.hostname)) {
-      for (const hostname of ['localhost', '127.0.0.1']) {
-        const loopbackOrigin = new URL(configuredOrigin);
-        loopbackOrigin.hostname = hostname;
-        allowedOrigins.add(loopbackOrigin.origin);
-      }
+  const isDevelopmentLoopbackOrigin = (origin: string): boolean => {
+    if (env.NODE_ENV === 'production') return false;
+    try {
+      const parsed = new URL(origin);
+      return parsed.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(parsed.hostname);
+    } catch {
+      return false;
     }
-  }
+  };
 
   app.use(helmet());
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || allowedOrigins.has(origin)) callback(null, true);
+        if (!origin || allowedOrigins.has(origin) || isDevelopmentLoopbackOrigin(origin)) callback(null, true);
         else callback(null, false);
       },
       credentials: true,

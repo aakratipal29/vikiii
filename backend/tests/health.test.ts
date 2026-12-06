@@ -24,13 +24,17 @@ describe('Backend Foundation — Health, Error Handling & Env Validation', () =>
     expect(res.body.meta.requestId).toBeTruthy();
   });
 
-  it('allows both localhost and 127.0.0.1 development origins, but not arbitrary sites', async () => {
+  it('allows dev loopback origins on Vite fallback ports, but not arbitrary sites', async () => {
     const localhost = await request(app).get('/api/v1/health').set('Origin', 'http://localhost:5173');
-    const loopbackIp = await request(app).get('/api/v1/health').set('Origin', 'http://127.0.0.1:5173');
+    const fallbackPort = await request(app).get('/api/v1/health').set('Origin', 'http://localhost:5174');
+    const loopbackIp = await request(app).get('/api/v1/health').set('Origin', 'http://127.0.0.1:5190');
+    const lookalike = await request(app).get('/api/v1/health').set('Origin', 'http://localhost.attacker.example:5174');
     const otherSite = await request(app).get('/api/v1/health').set('Origin', 'https://example.com');
 
     expect(localhost.headers['access-control-allow-origin']).toBe('http://localhost:5173');
-    expect(loopbackIp.headers['access-control-allow-origin']).toBe('http://127.0.0.1:5173');
+    expect(fallbackPort.headers['access-control-allow-origin']).toBe('http://localhost:5174');
+    expect(loopbackIp.headers['access-control-allow-origin']).toBe('http://127.0.0.1:5190');
+    expect(lookalike.headers['access-control-allow-origin']).toBeUndefined();
     expect(otherSite.headers['access-control-allow-origin']).toBeUndefined();
   });
 
